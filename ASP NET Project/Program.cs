@@ -1,5 +1,6 @@
 using ASP_NET_Project.Data;
 using ASP_NET_Project.Services;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace ASP_NET_Project
@@ -24,6 +25,7 @@ namespace ASP_NET_Project
             builder.Services.AddControllersWithViews(options =>
             {
                 options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
+                options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
             });
 
             var app = builder.Build();

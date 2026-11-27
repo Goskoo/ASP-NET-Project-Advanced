@@ -15,6 +15,7 @@ namespace ASP_NET_Project.Controllers
 
         public async Task<IActionResult> Index(int page = 1)
         {
+
             page = Math.Max(page, 1);
             const int pageSize = 50;
 

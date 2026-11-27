@@ -38,6 +38,7 @@ namespace ASP_NET_Project
                 app.UseHsts();
             }
 
+
             app.UseHttpsRedirection();
             app.UseStaticFiles();
 

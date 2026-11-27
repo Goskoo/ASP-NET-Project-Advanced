@@ -29,6 +29,14 @@ namespace ASP_NET_Project.Controllers
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
 
+        public IActionResult HttpError(int code)
+        {
+            if (code == 404)
+            {
 
+                return View("NotFound");
+            }
+            return View("Error", new ErrorViewModel { RequestId = HttpContext.TraceIdentifier });
+        }
     }
 }

@@ -1,6 +1,8 @@
-﻿using ASP_NET_Project.Data.Enum;
+﻿using ASP_NET_Project.Attributes;
+using ASP_NET_Project.Data.Enum;
 using System.ComponentModel.DataAnnotations;
 using static ASP_NET_Project.Data.Constants.ValidationConstants;
+
 
 namespace ASP_NET_Project.Data.Models
 {
@@ -28,6 +30,7 @@ namespace ASP_NET_Project.Data.Models
 
         [Required]
         [StringLength(MohsScaleMaxLength)]
+        [MohsScale]
         public string MohsScale { get; set; } = null!;
 
         public CrystalSystem CrystalSystem { get; set; }

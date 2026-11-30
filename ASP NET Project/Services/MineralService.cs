@@ -180,25 +180,11 @@ namespace ASP_NET_Project.Services
 
         public async Task LoadOptionsAsync(MineralFormViewModel model)
         {
-            model.Locations = await _context.Locations
-                .AsNoTracking()
-                .OrderBy(l => l.Country)
-                .Select(l => new SelectListItem
-                {
-                    Value = l.Id.ToString(),
-                    Text = $"{l.Country} - {l.RegionName}"
-                })
-                .ToListAsync();
+            model.Locations = await GetLocationOptionsAsync();
 
-            model.Museums = await _context.Museums
-                .AsNoTracking()
-                .OrderBy(m=>m.Name)
-                .Select(m=> new SelectListItem
-                {
-                    Value = m.Id.ToString(),
-                    Text = m.Name
-                })
-                .ToListAsync();
+
+            model.Museums = await GetMuseumOptionsAsync();
+
         }
 
         public async Task<MineralListViewModel> GetListAsync(MineralQueryModel query, int pageSize)
@@ -218,11 +204,13 @@ namespace ASP_NET_Project.Services
 
             if (query.LocationId.HasValue)
             {
+                int locationId = query.LocationId.Value;
                 minerals = minerals.Where(m => m.Locations.Any(l => l.Id == query.LocationId.Value));
             }
 
             if (query.MuseumId.HasValue)
             {
+                int museumId = query.MuseumId.Value;
                 minerals = minerals.Where(m => m.Museums.Any(m => m.Id == query.MuseumId.Value));
             }
 
@@ -248,7 +236,8 @@ namespace ASP_NET_Project.Services
                 Minerals = items
             };
 
-            
+            model.Locations = await GetLocationOptionsAsync();
+            model.Museums = await GetMuseumOptionsAsync();
 
             return model;
 

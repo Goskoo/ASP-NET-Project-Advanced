@@ -1,0 +1,36 @@
+﻿@model ASP_NET_Project.ViewModels.MineralListViewModel
+
+@{
+    var routeData = new Dictionary<string, string?>
+    {
+        ["SearchTerm"] = Model.SearchTerm,
+        ["Category"] = Model.Category?.ToString(),
+        ["LocationId"] = Model.LocationId?.ToString(),
+        ["MuseumId"] = Model.MuseumId?.ToString()
+    };
+}
+
+@if (Model.TotalPages > 1)
+{
+    <nav>
+        <ul class="pagination">
+            <li class="page-item @(Model.Page == 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-all-route-data="routeData"
+                   asp-route-page="@(Model.Page - 1)">Previous</a>
+            </li>
+
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.Page ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-all-route-data="routeData"
+                       asp-route-page="@i">@i</a>
+                </li>
+            }
+
+            <li class="page-item @(Model.Page == Model.TotalPages ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-all-route-data="routeData"
+                   asp-route-page="@(Model.Page + 1)">Next</a>
+            </li>
+        </ul>
+    </nav>
+}

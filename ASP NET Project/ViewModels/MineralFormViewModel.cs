@@ -1,4 +1,5 @@
-﻿using ASP_NET_Project.Data.Enum;
+﻿using ASP_NET_Project.Attributes;
+using ASP_NET_Project.Data.Enum;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System.ComponentModel.DataAnnotations;
@@ -34,6 +35,7 @@ namespace ASP_NET_Project.ViewModels
         [Required(ErrorMessage = "Mohs Scale is required.")]
         [StringLength(MohsScaleMaxLength,
             ErrorMessage = "Mohs Scale must be a maximum of {1} characters.")]
+        [MohsScale(ErrorMessage = "The Mohs scale value must be between 1 and 10.")]
         public string MohsScale { get; set; } = null!;
 
         public CrystalSystem CrystalSystem { get; set; }

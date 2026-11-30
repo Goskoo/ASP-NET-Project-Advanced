@@ -1,4 +1,5 @@
-﻿@model IEnumerable<ASP_NET_Project.Data.Models.Mineral>
+﻿@model ASP_NET_Project.ViewModels.MineralListViewModel
+@using ASP_NET_Project.Data.Enum
 
 @{
     ViewData["Title"] = "Minerals";
@@ -12,33 +13,67 @@
     </a>
 </p>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>Name</th>
-            <th>Category</th>
-            <th>Colors</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var mineral in Model)
-        {
-            <tr>
-                <td>@mineral.Name</td>
-                <td>@mineral.Category</td>
-                <td>@mineral.Colors</td>
-                <td>
-                    <a asp-action="Details"
-                       asp-route-id="@mineral.Id"class="btn btn-info">Details</a> |
-                    <a asp-action="Edit"
-                       asp-route-id="@mineral.Id" class="btn btn-warning">Edit</a> |
-                    <a asp-action="Delete"
-                       asp-route-id="@mineral.Id" class="btn btn-danger">Delete</a>
-                       <div class="mt-3 d-flex gap-1">
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input asp-for="SearchTerm" class="form-control" placeholder="Search by name or color" />
+    </div>
+    <div class="col-md-3">
+        <select asp-for="Category" asp-items="Html.GetEnumSelectList<MineralCategory>()" class="form-select">
+            <option value="">All categories</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select asp-for="LocationId" asp-items="Model.Locations" class="form-select">
+            <option value="">All locations</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select asp-for="MuseumId" asp-items="Model.Museums" class="form-select">
+            <option value="">All museums</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Search</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+    </div>
+</form>
 
-                </td>
+@if (!Model.Minerals.Any())
+{
+    <p class="text-muted">No minerals match your search.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Colors</th>
+                <th></th>
             </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            @foreach (var mineral in Model.Minerals)
+            {
+                <tr>
+                    <td>@mineral.Name</td>
+                    <td>@mineral.Category</td>
+                    <td>@mineral.Colors</td>
+                    <td>
+                        <a asp-action="Details"
+                        asp-route-id="@mineral.Id"class="btn btn-info">Details</a> |
+                        <a asp-action="Edit"
+                        asp-route-id="@mineral.Id" class="btn btn-warning">Edit</a> |
+                        <a asp-action="Delete"
+                        asp-route-id="@mineral.Id" class="btn btn-danger">Delete</a>
+                        <div class="mt-3 d-flex gap-1">
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+    <partial name="_Pager" model="Model" />

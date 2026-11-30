@@ -200,5 +200,85 @@ namespace ASP_NET_Project.Services
                 })
                 .ToListAsync();
         }
+
+        public async Task<MineralListViewModel> GetListAsync(MineralQueryModel query, int pageSize)
+        {
+            var minerals = _context.Minerals.AsNoTracking();
+
+            if (!string.IsNullOrWhiteSpace(query.SearchTerm))
+            {
+                var term = query.SearchTerm.Trim();
+                minerals = minerals.Where(m => m.Name.Contains(term) || m.Colors.Contains(term));
+            }
+
+            if (query.Category.HasValue)
+            {
+                minerals = minerals.Where(m => m.Category == query.Category.Value);
+            }
+
+            if (query.LocationId.HasValue)
+            {
+                minerals = minerals.Where(m => m.Locations.Any(l => l.Id == query.LocationId.Value));
+            }
+
+            if (query.MuseumId.HasValue)
+            {
+                minerals = minerals.Where(m => m.Museums.Any(m => m.Id == query.MuseumId.Value));
+            }
+
+            int totalCount = await minerals.CountAsync();
+            int totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
+            int page = Math.Clamp(query.Page, 1, Math.Max(totalPages, 1));
+
+            var items = await minerals
+                .OrderBy(m => m.Name)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+
+            var model = new MineralListViewModel
+            {
+                SearchTerm = query.SearchTerm,
+                Category = query.Category,
+                LocationId = query.LocationId,
+                MuseumId = query.MuseumId,
+                Page = page,
+                PageSize = pageSize,
+                TotalCount = totalCount,
+                Minerals = items
+            };
+
+            
+
+            return model;
+
+
+        }
+        private async Task<List<SelectListItem>> GetLocationOptionsAsync()
+        {
+            return await _context.Locations
+                .AsNoTracking()
+                .OrderBy(l => l.Country)
+                .Select(l => new SelectListItem
+                {
+                    Value = l.Id.ToString(),
+                    Text = $"{l.Country} - {l.RegionName}"
+                })
+                .ToListAsync();
+        }
+
+        private async Task<List<SelectListItem>> GetMuseumOptionsAsync()
+        {
+            return await _context.Museums
+                .AsNoTracking()
+                .OrderBy(m => m.Name)
+                .Select(m => new SelectListItem
+                {
+                    Value = m.Id.ToString(),
+                    Text = m.Name
+                })
+                .ToListAsync();
+        }
+
     }
 }

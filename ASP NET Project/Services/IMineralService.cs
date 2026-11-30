@@ -13,5 +13,6 @@ namespace ASP_NET_Project.Services
         Task<bool> EditAsync(int id, MineralFormViewModel model);
         Task<MineralFormViewModel?> GetFormByIdAsync(int id);
         Task LoadOptionsAsync(MineralFormViewModel model);
+        Task<MineralListViewModel> GetListAsync(MineralQueryModel query, int pageSize);
     }
 }

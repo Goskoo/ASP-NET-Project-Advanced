@@ -13,13 +13,11 @@ namespace ASP_NET_Project.Controllers
             _mineralService = mineralService;
         }
 
-        public async Task<IActionResult> Index(int page = 1)
+        public async Task<IActionResult> Index(MineralQueryModel query)
         {
+            const int pageSize = 12;
 
-            page = Math.Max(page, 1);
-            const int pageSize = 50;
-
-            var model = await _mineralService.GetPageAsync(page, pageSize);
+            var model = await _mineralService.GetListAsync(query, pageSize);
             return View(model);
         }
 

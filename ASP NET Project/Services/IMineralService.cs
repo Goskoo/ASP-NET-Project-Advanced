@@ -5,7 +5,6 @@ namespace ASP_NET_Project.Services
 {
     public interface IMineralService
     {
-        Task<IEnumerable<Mineral>> GetPageAsync(int page, int pageSize);
         Task<Mineral?> GetByIdAsync(int id);
         Task<int> CreateAsync(MineralFormViewModel model);
         Task<MineralFormViewModel> GetEmptyFormAsync();

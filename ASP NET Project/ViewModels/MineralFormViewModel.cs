@@ -32,14 +32,17 @@ namespace ASP_NET_Project.ViewModels
         [Required(ErrorMessage = "Transparency is required.")]
         public Transparency Transparency { get; set; }
 
+        [Display(Name = "Mohs Scale")]
         [Required(ErrorMessage = "Mohs Scale is required.")]
         [StringLength(MohsScaleMaxLength,
             ErrorMessage = "Mohs Scale must be a maximum of {1} characters.")]
         [MohsScale(ErrorMessage = "The Mohs scale value must be between 1 and 10.")]
         public string MohsScale { get; set; } = null!;
 
+        [Display(Name = "Crystal System")]
         public CrystalSystem CrystalSystem { get; set; }
 
+        [Display(Name = "Crystal Habit")]
         [StringLength(CleavageMaxLength, ErrorMessage = "Cleavage must be a maximum of {1} characters.")]
         public string? Cleavage { get; set; }
 
@@ -55,9 +58,11 @@ namespace ASP_NET_Project.ViewModels
         [StringLength(DescriptionMaxLength, ErrorMessage = "Description must be a maximum of {1} characters.")]
         public string? Description { get; set; }
 
+        [Display(Name = "Collecting Tips")]
         [StringLength(CollectingTipsMaxLength, ErrorMessage = "Collecting tips must be a maximum of {1} characters.")]
         public string? CollectingTips { get; set; }
 
+        [Display(Name = "Processing Tips")]
         [StringLength(TipsMaxLength, ErrorMessage = "Processing tips must be a maximum of {1} characters.")]
         public string? ProcessingTips { get; set; }
 
@@ -66,9 +71,10 @@ namespace ASP_NET_Project.ViewModels
 
         public List<int> SelectedMuseumIds { get; set; } = new();
 
+        [Display(Name = "Locations")]
         public IEnumerable<SelectListItem> Locations { get; set; } = new List<SelectListItem>();
 
-
+        [Display(Name = "Museums")]
         public IEnumerable<SelectListItem> Museums { get; set; } = new List<SelectListItem>();
     }
 }

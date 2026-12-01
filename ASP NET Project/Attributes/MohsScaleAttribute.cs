@@ -14,7 +14,7 @@ namespace ASP_NET_Project.Attributes
         {
             if(value is not string text || string.IsNullOrWhiteSpace(text))
             {
-                return false;
+                return true;
             }
 
             var parts = text.Split('-', StringSplitOptions.TrimEntries);

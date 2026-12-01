@@ -15,17 +15,7 @@ namespace ASP_NET_Project.Services
         {
             _context = context;
         }
-        public async Task<IEnumerable<Mineral>> GetPageAsync(int page, int pageSize)
-        {
 
-            return await _context.Minerals
-               .AsNoTracking()
-               .OrderBy(m => m.Name)
-               .Skip((page - 1) * pageSize)
-               .Take(pageSize)
-               .ToListAsync();
-
-        }
 
         public async Task<Mineral?> GetByIdAsync(int id)
         {
@@ -211,7 +201,7 @@ namespace ASP_NET_Project.Services
             if (query.MuseumId.HasValue)
             {
                 int museumId = query.MuseumId.Value;
-                minerals = minerals.Where(m => m.Museums.Any(m => m.Id == query.MuseumId.Value));
+                minerals = minerals.Where(m => m.Museums.Any(mu => mu.Id == query.MuseumId.Value));
             }
 
             int totalCount = await minerals.CountAsync();

@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ASP_NET_Project.Data.Configurations;
+using ASP_NET_Project_Advanced.Data;
 
 namespace ASP_NET_Project
 {

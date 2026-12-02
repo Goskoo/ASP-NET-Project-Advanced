@@ -1,18 +1,22 @@
 using ASP_NET_Project.Data;
+using ASP_NET_Project.Data.Seed;
 using ASP_NET_Project.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using ASP_NET_Project.Data.Configurations;
 
 namespace ASP_NET_Project
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
+
             var builder = WebApplication.CreateBuilder(args);
             string connectionString = builder.Configuration.GetConnectionString("SqlServer") 
                 ?? throw new InvalidOperationException("Connection string 'SqlServer' not found.");
+
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
@@ -37,6 +41,11 @@ namespace ASP_NET_Project
             });
 
             var app = builder.Build();
+
+            using (var scope = app.Services.CreateScope())
+            {
+                await IdentitySeeder.SeedAsync(scope.ServiceProvider, builder.Configuration);
+            }
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

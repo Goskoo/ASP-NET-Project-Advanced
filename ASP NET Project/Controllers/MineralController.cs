@@ -1,5 +1,7 @@
-﻿using ASP_NET_Project.Services;
+﻿using ASP_NET_Project.Data.Constants;
+using ASP_NET_Project.Services;
 using ASP_NET_Project.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ASP_NET_Project.Controllers
@@ -33,6 +35,7 @@ namespace ASP_NET_Project.Controllers
             return View(model);
         }
 
+        [Authorize(Roles = RoleConstants.Administrator)]
         [HttpGet]
         public async Task<IActionResult> Create()
         {
@@ -40,6 +43,7 @@ namespace ASP_NET_Project.Controllers
             return View(model);
         }
 
+        [Authorize(Roles = RoleConstants.Administrator)]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(MineralFormViewModel model)
@@ -53,6 +57,7 @@ namespace ASP_NET_Project.Controllers
             return RedirectToAction(nameof(Details), new { id });
         }
 
+        [Authorize(Roles = RoleConstants.Administrator)]
         [HttpGet]
         public async Task<IActionResult> Delete(int id)
         {
@@ -63,6 +68,8 @@ namespace ASP_NET_Project.Controllers
             }
             return View(model);
         }
+
+        [Authorize(Roles = RoleConstants.Administrator)]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmation(int id)
@@ -71,6 +78,8 @@ namespace ASP_NET_Project.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+
+        [Authorize(Roles = RoleConstants.Administrator)]
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
@@ -84,6 +93,8 @@ namespace ASP_NET_Project.Controllers
             return View(model);
         }
 
+
+        [Authorize(Roles = RoleConstants.Administrator)]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, MineralFormViewModel model)

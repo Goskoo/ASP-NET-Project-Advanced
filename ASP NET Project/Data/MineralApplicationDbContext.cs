@@ -1,10 +1,12 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using System.Runtime.InteropServices.Marshalling;
 using ASP_NET_Project.Data.Models;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 
 namespace ASP_NET_Project.Data
 {
-    public class MineralApplicationDbContext : DbContext
+    public class MineralApplicationDbContext : IdentityDbContext<IdentityUser>
     {
         public MineralApplicationDbContext(DbContextOptions<MineralApplicationDbContext> dbContextOptions)
             : base(dbContextOptions)

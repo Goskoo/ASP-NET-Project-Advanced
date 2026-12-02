@@ -1,5 +1,6 @@
 using ASP_NET_Project.Data;
 using ASP_NET_Project.Services;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -17,6 +18,13 @@ namespace ASP_NET_Project
             builder.Services.AddControllersWithViews();
             builder.Services.AddDbContext<MineralApplicationDbContext>(options =>
                 options.UseSqlServer(connectionString));
+            builder.Services.AddDefaultIdentity<IdentityUser>(option =>
+            {
+                option.SignIn.RequireConfirmedAccount = false;
+            })
+            .AddRoles<IdentityRole>()
+            .AddEntityFrameworkStores<MineralApplicationDbContext>();
+
 
             builder.Services.AddScoped<IMineralService, MineralService>();
             builder.Services.AddScoped<ILocationService, LocationService>();
@@ -44,11 +52,14 @@ namespace ASP_NET_Project
 
             app.UseRouting();
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
+
+            app.MapRazorPages();
 
             app.Run();
         }

@@ -18,8 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Areas\Controllers\" />
-    <Folder Include="Areas\Views\" />
+    <Folder Include="Areas\Admmin\Controllers\" />
   </ItemGroup>
 
 </Project>

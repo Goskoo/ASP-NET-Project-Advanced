@@ -28,6 +28,12 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Museum" asp-action="Index">Museums</a>
                         </li>
+                        @if (User.IsInRole("Administrator"))
+                            {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="Admin" asp-controller="Home" asp-action="Index">Admin</a>
+                        </li>
+                            }
                     </ul>
                     <partial name="_LoginPartial" />
                 </div>

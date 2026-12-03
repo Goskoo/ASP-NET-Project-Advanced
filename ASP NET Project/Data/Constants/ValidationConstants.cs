@@ -31,5 +31,8 @@
         public const int CityMaxLength = 170;
         public const int CityMinLength = 1;
         public const int DescriptionMaxLengthMuseum = 1000;
+
+        // Other Constants
+        public const int CommentMaxLength = 500;
     }
 }

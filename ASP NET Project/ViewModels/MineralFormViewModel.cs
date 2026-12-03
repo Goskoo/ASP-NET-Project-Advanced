@@ -1,6 +1,5 @@
 ﻿using ASP_NET_Project.Attributes;
 using ASP_NET_Project.Data.Enum;
-using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System.ComponentModel.DataAnnotations;
 using static ASP_NET_Project.Data.Constants.ValidationConstants;

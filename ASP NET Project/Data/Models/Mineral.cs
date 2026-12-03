@@ -61,5 +61,8 @@ namespace ASP_NET_Project.Data.Models
 
         public ICollection<Museum> Museums { get; set; }
             = new HashSet<Museum>();
+        
+        public ICollection<Review> Reviews { get; set; }
+            = new HashSet<Review>();
     }
 }

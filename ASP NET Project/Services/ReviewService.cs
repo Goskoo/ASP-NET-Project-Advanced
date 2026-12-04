@@ -88,7 +88,7 @@ namespace ASP_NET_Project.Services
         public async Task<bool> DeleteAsync(int reviewId, string userId, bool isAdmin)
         {
             var review = await _context.Reviews.FirstOrDefaultAsync(r => r.Id == reviewId);
-            if (review != null)
+            if (review != null && (review.UserId == userId || isAdmin))
             {
                 _context.Reviews.Remove(review);
                 await _context.SaveChangesAsync();

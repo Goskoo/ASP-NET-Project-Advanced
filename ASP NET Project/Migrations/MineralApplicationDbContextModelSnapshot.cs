@@ -17,7 +17,7 @@ namespace ASP_NET_Project.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.32")
+                .HasAnnotation("ProductVersion", "8.0.34")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -295,6 +295,44 @@ namespace ASP_NET_Project.Migrations
                             Country = "South Africa",
                             Description = "The Ditsong National Museum of Natural History, located in Pretoria, South Africa, is a leading institution for the study and preservation of natural history. It houses a diverse collection of minerals, fossils, and other specimens that showcase the rich biodiversity and geological history of South Africa.",
                             Name = "Ditsong National Museum of Natural History"
+                        });
+                });
+
+            modelBuilder.Entity("ASP_NET_Project.Data.Models.Review", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Comment")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("MineralId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Rating")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("MineralId", "UserId")
+                        .IsUnique();
+
+                    b.ToTable("Reviews", t =>
+                        {
+                            t.HasCheckConstraint("CK_Reviews_Rating", "[Rating] >= 1 AND [Rating] <= 5");
                         });
                 });
 
@@ -634,6 +672,25 @@ namespace ASP_NET_Project.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ASP_NET_Project.Data.Models.Review", b =>
+                {
+                    b.HasOne("ASP_NET_Project.Data.Models.Mineral", "Mineral")
+                        .WithMany("Reviews")
+                        .HasForeignKey("MineralId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Mineral");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("LocationMineral", b =>
                 {
                     b.HasOne("ASP_NET_Project.Data.Models.Location", null)
@@ -713,6 +770,11 @@ namespace ASP_NET_Project.Migrations
                         .HasForeignKey("MuseumsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("ASP_NET_Project.Data.Models.Mineral", b =>
+                {
+                    b.Navigation("Reviews");
                 });
 #pragma warning restore 612, 618
         }

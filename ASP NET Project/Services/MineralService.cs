@@ -119,7 +119,7 @@ namespace ASP_NET_Project.Services
             return true;
         }
 
-        public async Task DeleteAsync(int Id)
+        public async Task<bool> DeleteAsync(int Id)
         {
             var mineral = await _context.Minerals
                 .FindAsync(Id);
@@ -127,9 +127,10 @@ namespace ASP_NET_Project.Services
             {
                 _context.Minerals.Remove(mineral);
                 await _context.SaveChangesAsync();
-
+                return true;
 
             }
+            return false;
         }
         public async Task<MineralFormViewModel?> GetFormByIdAsync(int id)
         {

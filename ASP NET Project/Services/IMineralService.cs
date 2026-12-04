@@ -8,7 +8,7 @@ namespace ASP_NET_Project.Services
         Task<Mineral?> GetByIdAsync(int id);
         Task<int> CreateAsync(MineralFormViewModel model);
         Task<MineralFormViewModel> GetEmptyFormAsync();
-        Task DeleteAsync(int Id);
+        Task<bool> DeleteAsync(int Id);
         Task<bool> EditAsync(int id, MineralFormViewModel model);
         Task<MineralFormViewModel?> GetFormByIdAsync(int id);
         Task LoadOptionsAsync(MineralFormViewModel model);

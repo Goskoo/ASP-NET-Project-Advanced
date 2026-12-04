@@ -4,8 +4,6 @@ using ASP_NET_Project.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using ASP_NET_Project.Data.Configurations;
-using ASP_NET_Project_Advanced.Data;
 
 namespace ASP_NET_Project
 {
@@ -34,6 +32,7 @@ namespace ASP_NET_Project
             builder.Services.AddScoped<IMineralService, MineralService>();
             builder.Services.AddScoped<ILocationService, LocationService>();
             builder.Services.AddScoped<IMuseumService, MuseumService>();
+            builder.Services.AddScoped<IReviewService, ReviewService>();
 
             builder.Services.AddControllersWithViews(options =>
             {

@@ -35,13 +35,11 @@ namespace ASP_NET_Project.Services
 
         public async Task<IEnumerable<Mineral>> GetUserFavoritesAsync(string userId)
         {
-            var favoriteIds = await _context.Favorites
+            return await _context.Favorites
+                .AsNoTracking()
                 .Where(f => f.UserId == userId)
-                .Select(f => f.MineralId)
-                .ToListAsync();
-
-            return await _context.Minerals
-                .Where(m => favoriteIds.Contains(m.Id))
+                .OrderByDescending(f => f.AddedAt)
+                .Select(f => f.Mineral)
                 .ToListAsync();
         }
 

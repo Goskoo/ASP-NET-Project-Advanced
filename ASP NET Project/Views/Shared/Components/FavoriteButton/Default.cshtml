@@ -1,0 +1,11 @@
+﻿@model ASP_NET_Project.ViewModels.FavoriteButtonViewModel
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <form asp-controller="Favorite" asp-action="@(Model.IsFavorite ? "Remove" : "Add")" method="post" class="mb-3">
+        <input type="hidden" name="mineralId" value="@Model.MineralId" />
+        <button type="submit" class="btn @(Model.IsFavorite ? "btn-outline-danger" : "btn-outline-primary")">
+            @(Model.IsFavorite ? "Remove from favorites" : "Add to favorites")
+        </button>
+    </form>
+}

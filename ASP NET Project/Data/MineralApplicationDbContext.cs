@@ -18,6 +18,7 @@ namespace ASP_NET_Project.Data
         public virtual DbSet<Location> Locations { get; set; } = null!;
         public virtual DbSet<Museum> Museums { get; set; } = null!;
         public virtual DbSet<Review> Reviews { get; set; } = null!;
+        public virtual DbSet<Favorite> Favorites { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

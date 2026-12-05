@@ -33,6 +33,7 @@ namespace ASP_NET_Project
             builder.Services.AddScoped<ILocationService, LocationService>();
             builder.Services.AddScoped<IMuseumService, MuseumService>();
             builder.Services.AddScoped<IReviewService, ReviewService>();
+            builder.Services.AddScoped<IFavoriteService, FavoriteService>();
 
             builder.Services.AddControllersWithViews(options =>
             {

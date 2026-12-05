@@ -22,6 +22,34 @@ namespace ASP_NET_Project.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("ASP_NET_Project.Data.Models.Favorite", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("AddedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("MineralId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("MineralId", "UserId")
+                        .IsUnique();
+
+                    b.ToTable("Favorites");
+                });
+
             modelBuilder.Entity("ASP_NET_Project.Data.Models.Location", b =>
                 {
                     b.Property<int>("Id")
@@ -670,6 +698,25 @@ namespace ASP_NET_Project.Migrations
                             MineralsId = 5,
                             MuseumsId = 3
                         });
+                });
+
+            modelBuilder.Entity("ASP_NET_Project.Data.Models.Favorite", b =>
+                {
+                    b.HasOne("ASP_NET_Project.Data.Models.Mineral", "Mineral")
+                        .WithMany()
+                        .HasForeignKey("MineralId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Mineral");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("ASP_NET_Project.Data.Models.Review", b =>

@@ -1,0 +1,32 @@
+﻿@model ASP_NET_Project.ViewModels.ReviewFormViewModel
+
+@{
+    ViewData["Title"] = "Edit review";
+}
+
+<h1>Edit review</h1>
+
+<form asp-action="Edit" asp-route-id="@ViewData["ReviewId"]" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <input type="hidden" asp-for="MineralId" />
+
+    <div class="mb-3">
+        <label asp-for="Rating" class="form-label">Rating (1 to 5)</label>
+        <input asp-for="Rating" type="number" min="1" max="5" class="form-control w-25" />
+        <span asp-validation-for="Rating" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Comment" class="form-label"></label>
+        <textarea asp-for="Comment" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Comment" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save changes</button>
+    <a asp-controller="Mineral" asp-action="Details" asp-route-id="@Model.MineralId" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,37 @@
+﻿@model IEnumerable<ASP_NET_Project.Data.Models.Mineral>
+
+@{
+    ViewData["Title"] = "My favorites";
+}
+
+<h1>My favorites</h1>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">You have no favorite minerals yet.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr><th>Name</th><th>Category</th><th>Colors</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var mineral in Model)
+            {
+                <tr>
+                    <td>@mineral.Name</td>
+                    <td>@mineral.Category</td>
+                    <td>@mineral.Colors</td>
+                    <td>
+                        <a asp-controller="Mineral" asp-action="Details" asp-route-id="@mineral.Id" class="btn btn-info">Details</a>
+                        <form asp-action="Remove" method="post" class="d-inline">
+                            <input type="hidden" name="mineralId" value="@mineral.Id" />
+                            <button type="submit" class="btn btn-outline-danger">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

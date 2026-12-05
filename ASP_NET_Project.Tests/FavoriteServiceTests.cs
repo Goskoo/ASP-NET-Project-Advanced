@@ -66,5 +66,20 @@ namespace ASP_NET_Project.Tests
             Assert.False(added);
             Assert.Empty(context.Favorites);
         }
+
+        [Fact]
+        public async Task IsFavoriteAsync_ReflectsWhichUserAddedTheMineral()
+        {
+            using var context = TestDb.CreateContext();
+            var mineral = await TestDb.AddMineralAsync(context);
+            var service = new FavoriteService(context);
+
+            Assert.False(await service.IsFavoriteAsync(mineral.Id, "user-1"));
+
+            await service.AddAsync(mineral.Id, "user-1");
+
+            Assert.True(await service.IsFavoriteAsync(mineral.Id, "user-1"));
+            Assert.False(await service.IsFavoriteAsync(mineral.Id, "user-2"));
+        }
     }
 }

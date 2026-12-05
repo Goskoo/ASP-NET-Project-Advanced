@@ -10,7 +10,7 @@ namespace ASP_NET_Project.Tests
         public async Task GetDetailsAsync_ReturnsItemForValidId_AndNullForInvalidId()
         {
             using var context = TestDb.CreateContext();
-            var location = new Location { Name = "Rhodope Mine", Country = "Bulgaria" };
+            var location = new Location { Country = "Bulgaria", RegionName = "Rhodope Mine" };
             context.Locations.Add(location);
             await context.SaveChangesAsync();
 
@@ -20,7 +20,7 @@ namespace ASP_NET_Project.Tests
             var missing = await service.GetDetailsAsync(9999);
 
             Assert.NotNull(found);
-            Assert.Equal("Rhodope Mine", found!.Name);
+            Assert.Equal("Rhodope Mine", found!.RegionName);
             Assert.Null(missing);
         }
 
@@ -29,8 +29,8 @@ namespace ASP_NET_Project.Tests
         {
             using var context = TestDb.CreateContext();
             context.Locations.AddRange(
-                new Location { Name = "Location One", Country = "Country A" },
-                new Location { Name = "Location Two", Country = "Country B" }
+                new Location { Country = "Country A", RegionName = "Location One" },
+                new Location { Country = "Country B", RegionName = "Location Two" }
             );
             await context.SaveChangesAsync();
 
@@ -38,7 +38,8 @@ namespace ASP_NET_Project.Tests
             var items = (await service.GetAllAsync()).ToList();
 
             Assert.Equal(2, items.Count);
-            Assert.Contains(items, l => l.Name == "Location One");
-            Assert.Contains(items, l => l.Name == "Location Two");
+            Assert.Contains(items, l => l.RegionName == "Location One");
+            Assert.Contains(items, l => l.RegionName == "Location Two");
         }
     }
+}

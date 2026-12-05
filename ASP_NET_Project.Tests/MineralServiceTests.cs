@@ -46,7 +46,7 @@ namespace ASP_NET_Project.Tests
         public async Task GetListAsync_FiltersByLocation()
         {
             using var context = TestDb.CreateContext();
-            var location = new Location { Name = "Kola Peninsula", Country = "Russia" };
+            var location = new Location { Country = "Russia", RegionName = "Kola Peninsula" };
             context.Locations.Add(location);
 
             var matching = await TestDb.AddMineralAsync(context, "Eudialyte");
@@ -68,12 +68,17 @@ namespace ASP_NET_Project.Tests
         public async Task GetListAsync_FiltersByMuseum()
         {
             using var context = TestDb.CreateContext();
-            var museum = new Museum { Name = "National Mineral Museum", City = "Sofia" };
+            var museum = new Museum
+            {
+                Name = "Earth and Man",
+                City = "Sofia",
+                Country = "Bulgaria",
+                Description = "Test museum"
+            };
             context.Museums.Add(museum);
-            await context.SaveChangesAsync();
 
             var matching = await TestDb.AddMineralAsync(context, "Fluorite");
-            matching.MuseumId = museum.Id;
+            matching.Museums.Add(museum);
 
             await TestDb.AddMineralAsync(context, "Gypsum");
             await context.SaveChangesAsync();
@@ -102,8 +107,8 @@ namespace ASP_NET_Project.Tests
         public async Task CreateAsync_AttachesSelectedLocations()
         {
             using var context = TestDb.CreateContext();
-            var loc1 = new Location { Name = "Site A", Country = "Bulgaria" };
-            var loc2 = new Location { Name = "Site B", Country = "Bulgaria" };
+            var loc1 = new Location { Country = "Bulgaria", RegionName = "Site A" };
+            var loc2 = new Location { Country = "Bulgaria", RegionName = "Site B" };
             context.Locations.AddRange(loc1, loc2);
             await context.SaveChangesAsync();
 
@@ -129,8 +134,8 @@ namespace ASP_NET_Project.Tests
         public async Task EditAsync_ReturnsFalseForMissingId_AndReplacesLocationLinks()
         {
             using var context = TestDb.CreateContext();
-            var loc1 = new Location { Name = "Old Site", Country = "Peru" };
-            var loc2 = new Location { Name = "New Site", Country = "Peru" };
+            var loc1 = new Location { Country = "Peru", RegionName = "Old Site" };
+            var loc2 = new Location { Country = "Peru", RegionName = "New Site" };
             context.Locations.AddRange(loc1, loc2);
 
             var mineral = await TestDb.AddMineralAsync(context, "Pyrite");
@@ -180,6 +185,47 @@ namespace ASP_NET_Project.Tests
             Assert.True(firstDelete);
             Assert.False(secondDelete);
             Assert.Null(await service.GetByIdAsync(mineral.Id));
+        }
+
+        [Fact]
+        public async Task GetFormByIdAsync_ReturnsNullWhenMissing_AndSelectedIdsWhenFound()
+        {
+            using var context = TestDb.CreateContext();
+            var location = new Location { Country = "Peru", RegionName = "Huanzala" };
+            context.Locations.Add(location);
+            var mineral = await TestDb.AddMineralAsync(context, "Galena");
+            mineral.Locations.Add(location);
+            await context.SaveChangesAsync();
+            var service = new MineralService(context);
+
+            var missing = await service.GetFormByIdAsync(9999);
+            var found = await service.GetFormByIdAsync(mineral.Id);
+
+            Assert.Null(missing);
+            Assert.NotNull(found);
+            Assert.Equal("Galena", found!.Name);
+            Assert.Equal(new[] { location.Id }, found.SelectedLocationIds);
+        }
+
+        [Fact]
+        public async Task GetEmptyFormAsync_LoadsLocationAndMuseumOptions()
+        {
+            using var context = TestDb.CreateContext();
+            context.Locations.Add(new Location { Country = "Chile", RegionName = "Atacama" });
+            context.Museums.Add(new Museum
+            {
+                Name = "Mineral Hall",
+                City = "Santiago",
+                Country = "Chile",
+                Description = "Test museum"
+            });
+            await context.SaveChangesAsync();
+            var service = new MineralService(context);
+
+            var model = await service.GetEmptyFormAsync();
+
+            Assert.Single(model.Locations);
+            Assert.Single(model.Museums);
         }
     }
 }

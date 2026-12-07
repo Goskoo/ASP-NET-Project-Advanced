@@ -50,7 +50,6 @@ namespace ASP_NET_Project.Tests
             bool edited = await service.EditAsync(
                 review.Id,
                 "other-user",
-                isAdmin: false,
                 new ReviewFormViewModel
                 {
                     MineralId = mineral.Id,

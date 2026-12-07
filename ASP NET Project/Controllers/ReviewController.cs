@@ -26,6 +26,7 @@ namespace ASP_NET_Project.Controllers
         private bool IsAdmin => User.IsInRole(RoleConstants.Administrator);
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(ReviewFormViewModel model)
         {
             if (model.MineralId <= 0)

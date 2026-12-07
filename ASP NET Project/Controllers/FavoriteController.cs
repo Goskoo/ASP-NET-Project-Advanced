@@ -33,6 +33,7 @@ namespace ASP_NET_Project.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Add(int mineralId, string? returnUrl)
         {
             if (mineralId <= 0)
@@ -56,6 +57,7 @@ namespace ASP_NET_Project.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Remove(int mineralId, string? returnUrl)
         {
             if (mineralId <= 0)

@@ -134,7 +134,6 @@ ASP_NET_Project.Tests  (xUnit tests)
 - [.NET 8 SDK](https://dotnet.microsoft.com/download)
 - SQL Server (Express, Developer or LocalDB)
 - Visual Studio 2022 or later (optional)
-- EF Core tool for the terminal: `dotnet tool install --global dotnet-ef`
 
 ### Steps
 

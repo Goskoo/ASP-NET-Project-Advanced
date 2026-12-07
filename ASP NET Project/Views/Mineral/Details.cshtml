@@ -1,4 +1,6 @@
-﻿@model ASP_NET_Project.Data.Models.Mineral
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@model ASP_NET_Project.Data.Models.Mineral
 
 @{
 	ViewData["Title"] = "Mineral Details";
@@ -7,12 +9,14 @@
 <partial name="_MineralDetails" model="Model" />
 
 <div class="mt-3 d-flex align-items-stretch gap-1">
-	@if (User.IsInRole("Administrator"))
+	@if (SignInManager.IsSignedIn(User))
 	{
 		@await Component.InvokeAsync("FavoriteButton", new { mineralId = Model.Id })
+	}
 
+	@if (User.IsInRole("Administrator"))
+	{
 		<a asp-area="Admin" asp-controller="Minerals" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-danger">Edit</a>
-
 		<a asp-area="Admin" asp-controller="Minerals" asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Delete</a>
 	}
 

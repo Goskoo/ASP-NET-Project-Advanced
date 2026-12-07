@@ -34,7 +34,16 @@
                 <td>
                     @if (museum.Minerals != null && museum.Minerals.Any())
                     {
-                        @string.Join(", ", museum.Minerals.Select(m => m.Name))
+                        var shownMinerals = museum.Minerals
+                            .Select(m => m.Name)
+                            .Take(3)
+                            .ToList();
+                
+                        @string.Join(", ", shownMinerals)
+                        @if (museum.Minerals.Count > 3)
+                        {
+                            <span>...</span>
+                        }
                     }
                     else
                     {

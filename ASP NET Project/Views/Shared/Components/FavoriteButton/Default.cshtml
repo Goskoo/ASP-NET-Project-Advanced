@@ -2,9 +2,10 @@
 
 @if (User.Identity?.IsAuthenticated == true)
 {
-    <form asp-controller="Favorite" asp-action="@(Model.IsFavorite ? "Remove" : "Add")" method="post" class="mb-3">
+    <form asp-controller="Favorite" asp-action="@(Model.IsFavorite ? "Remove" : "Add")" method="post" class="m-0">
         <input type="hidden" name="mineralId" value="@Model.MineralId" />
-        <button type="submit" class="btn @(Model.IsFavorite ? "btn-outline-danger" : "btn-outline-primary")">
+        <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString" />
+        <button type="submit" class="btn @(Model.IsFavorite ? "btn-outline-danger" : "btn-success")">
             @(Model.IsFavorite ? "Remove from favorites" : "Add to favorites")
         </button>
     </form>

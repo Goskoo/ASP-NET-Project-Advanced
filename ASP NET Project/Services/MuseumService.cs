@@ -15,6 +15,7 @@ namespace ASP_NET_Project.Services
         public async Task<IEnumerable<Museum>> GetAllAsync()
         {
             return await _context.Museums
+                .Include(m => m.Minerals)
                 .AsNoTracking()
                 .ToListAsync();
 

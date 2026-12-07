@@ -24,16 +24,28 @@ namespace ASP_NET_Project.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Add(int mineralId)
+        public async Task<IActionResult> Add(int mineralId, string? returnUrl)
         {
             await _favoriteService.AddAsync(mineralId, UserId);
+
+            if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+            {
+                return LocalRedirect(returnUrl);
+            }
+
             return RedirectToAction("Details", "Mineral", new { id = mineralId });
         }
 
         [HttpPost]
-        public async Task<IActionResult> Remove(int mineralId)
+        public async Task<IActionResult> Remove(int mineralId, string? returnUrl)
         {
             await _favoriteService.RemoveAsync(mineralId, UserId);
+
+            if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+            {
+                return LocalRedirect(returnUrl);
+            }
+
             return RedirectToAction(nameof(Index));
         }
     }

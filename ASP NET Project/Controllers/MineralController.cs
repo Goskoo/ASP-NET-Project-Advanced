@@ -1,7 +1,5 @@
-﻿using ASP_NET_Project.Data.Constants;
-using ASP_NET_Project.Services;
+﻿using ASP_NET_Project.Services;
 using ASP_NET_Project.ViewModels;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ASP_NET_Project.Controllers
@@ -25,15 +23,19 @@ namespace ASP_NET_Project.Controllers
 
         public async Task<IActionResult> Details(int id)
         {
-            
+            if (id <= 0)
+            {
+                return NotFound();
+            }
+
             var model = await _mineralService.GetByIdAsync(id);
 
             if (model == null)
             {
                 return NotFound();
             }
+
             return View(model);
         }
-
     }
 }

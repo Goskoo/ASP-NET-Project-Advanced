@@ -18,13 +18,20 @@ namespace ASP_NET_Project.Controllers
             var model = await _locationService.GetAllAsync();
             return View(model);
         }
+
         public async Task<IActionResult> Details(int id)
         {
+            if (id <= 0)
+            {
+                return NotFound();
+            }
+
             var model = await _locationService.GetDetailsAsync(id);
             if (model == null)
             {
                 return NotFound();
             }
+
             return View(model);
         }
     }

@@ -15,18 +15,37 @@ namespace ASP_NET_Project.Controllers
             _favoriteService = favoriteService;
         }
 
-        private string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+        private bool TryGetUserId(out string userId)
+        {
+            userId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty;
+            return !string.IsNullOrEmpty(userId);
+        }
 
         public async Task<IActionResult> Index()
         {
-            var minerals = await _favoriteService.GetUserFavoritesAsync(UserId);
+            if (!TryGetUserId(out var userId))
+            {
+                return Challenge();
+            }
+
+            var minerals = await _favoriteService.GetUserFavoritesAsync(userId);
             return View(minerals);
         }
 
         [HttpPost]
         public async Task<IActionResult> Add(int mineralId, string? returnUrl)
         {
-            await _favoriteService.AddAsync(mineralId, UserId);
+            if (mineralId <= 0)
+            {
+                return NotFound();
+            }
+
+            if (!TryGetUserId(out var userId))
+            {
+                return Challenge();
+            }
+
+            await _favoriteService.AddAsync(mineralId, userId);
 
             if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
             {
@@ -39,7 +58,17 @@ namespace ASP_NET_Project.Controllers
         [HttpPost]
         public async Task<IActionResult> Remove(int mineralId, string? returnUrl)
         {
-            await _favoriteService.RemoveAsync(mineralId, UserId);
+            if (mineralId <= 0)
+            {
+                return NotFound();
+            }
+
+            if (!TryGetUserId(out var userId))
+            {
+                return Challenge();
+            }
+
+            await _favoriteService.RemoveAsync(mineralId, userId);
 
             if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
             {

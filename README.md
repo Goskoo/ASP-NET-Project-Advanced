@@ -139,8 +139,11 @@ ASP_NET_Project.Tests  (xUnit tests)
 
 1. **Get the code**
    ```
-   when creating new project select "Clone a repository" https://github.com/Goskoo/ASP-NET-Project-Advanced
+   git clone https://github.com/Goskoo/ASP-NET-Project-Advanced
    ```
+   or
+   
+   when creating new project select "Clone a repository" https://github.com/Goskoo/ASP-NET-Project-Advanced
 
 
 2. **Create the database.** This repository does not contain migration files, so create the first migration and then apply it. **Run both commands, in this order, before starting the application:**

@@ -7,9 +7,9 @@ namespace ASP_NET_Project.Services
     {
         Task<IEnumerable<Review>> GetByMineralAsync(int mineralId);
         Task<double?> GetAverageRatingAsync(int mineralId);
-        Task<ReviewFormViewModel?> GetFormAsync(int reviewId, string userId, bool isAdmin);
+        Task<ReviewFormViewModel?> GetFormAsync(int reviewId, string userId);
         Task<bool> CreateAsync(string userId, ReviewFormViewModel model);
-        Task<bool> EditAsync(int reviewId, string userId, bool isAdmin, ReviewFormViewModel model);
+        Task<bool> EditAsync(int reviewId, string userId, ReviewFormViewModel model);
         Task<bool> DeleteAsync(int reviewId, string userId, bool isAdmin);
     }
 }

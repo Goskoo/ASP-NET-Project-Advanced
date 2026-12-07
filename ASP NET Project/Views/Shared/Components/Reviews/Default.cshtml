@@ -31,9 +31,12 @@ else
             <span class="text-muted">- @review.Rating / 5 - @review.CreatedAt.ToString("yyyy-MM-dd")</span>
             <p class="mb-1">@review.Comment</p>
 
-            @if (review.UserId == currentUserId || isAdmin)
+            @if (review.UserId == currentUserId)
             {
                 <a asp-controller="Review" asp-action="Edit" asp-route-id="@review.Id" class="btn btn-sm btn-warning">Edit</a>
+            }
+			@if (review.UserId == currentUserId || isAdmin)
+            {
                 <form asp-controller="Review" asp-action="Delete" asp-route-id="@review.Id" method="post" class="d-inline"
                       onsubmit="return confirm('Delete this review?');">
                     <input type="hidden" name="mineralId" value="@Model.MineralId" />

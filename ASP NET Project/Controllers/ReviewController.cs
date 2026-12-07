@@ -38,7 +38,7 @@ namespace ASP_NET_Project.Controllers
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
-            var model = await _reviewService.GetFormAsync(id, UserId, IsAdmin);
+            var model = await _reviewService.GetFormAsync(id, UserId);
             if (model == null)
             {
                 return NotFound();
@@ -58,7 +58,7 @@ namespace ASP_NET_Project.Controllers
                 return View(model);
             }
 
-            var updated = await _reviewService.EditAsync(id, UserId, IsAdmin, model);
+            var updated = await _reviewService.EditAsync(id, UserId, model);
             if (!updated)
             {
                 return NotFound();

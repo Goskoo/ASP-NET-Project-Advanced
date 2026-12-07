@@ -31,12 +31,12 @@ namespace ASP_NET_Project.Services
                 .AverageAsync(r => (double?)r.Rating);
         }
 
-        public async Task<ReviewFormViewModel?> GetFormAsync(int reviewId, string userId, bool isAdmin)
+        public async Task<ReviewFormViewModel?> GetFormAsync(int reviewId, string userId)
         {
             var review = await _context.Reviews.AsNoTracking()
                 .FirstOrDefaultAsync(r => r.Id == reviewId);
 
-            if (review == null || (review.UserId != userId && !isAdmin))
+            if (review == null || review.UserId != userId)
             {
                 return null;
             }
@@ -72,10 +72,10 @@ namespace ASP_NET_Project.Services
             return true;
         }
 
-        public async Task<bool> EditAsync(int reviewId, string userId, bool isAdmin, ReviewFormViewModel model)
+        public async Task<bool> EditAsync(int reviewId, string userId, ReviewFormViewModel model)
         {
             var review = await _context.Reviews.FirstOrDefaultAsync(r => r.Id == reviewId);
-            if (review == null || (review.UserId != userId && !isAdmin))
+            if (review == null || (review.UserId != userId))
             {
                 return false;
             }

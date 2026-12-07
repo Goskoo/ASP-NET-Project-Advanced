@@ -149,9 +149,9 @@ namespace ASP_NET_Project.Tests
             await context.SaveChangesAsync();
             var service = new ReviewService(context);
 
-            Assert.Null(await service.GetFormAsync(review.Id, "someone-else", isAdmin: false));
-            Assert.NotNull(await service.GetFormAsync(review.Id, "author", isAdmin: false));
-            Assert.NotNull(await service.GetFormAsync(review.Id, "someone-else", isAdmin: true));
+            Assert.Null(await service.GetFormAsync(review.Id, "someone-else"));
+            Assert.NotNull(await service.GetFormAsync(review.Id, "author"));
+            Assert.Null(await service.GetFormAsync(review.Id, "someone-else"));
         }
     }
 }
